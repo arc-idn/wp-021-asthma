@@ -1,0 +1,31 @@
+## A.5 Code map {.unnumbered #sec-app-codemap}
+
+`r run_info()`
+
+@tbl-code-map lists every file of the analysis folder, what the file does, what the file reads and what the file writes. The render starts from the raw extracts in the data folder, cleans the claims and the survey columns in R, and builds every table without a database; the extract scripts that read the database are run only when the source changes.
+
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+# Every file of the paper, what it does, what it reads and what it writes. Reads nothing; writes nothing.
+tab(data.frame(
+  File = c("report_asthma_EN.qmd, sections/p01 to p11", "R/00_extract.R", "R/00_extract_community.R", "R/01_clean.R", "R/02_tables.R", "R/03_community.R", "R/04_labels_en.R", "R/04b_sensitivity.R",
+           "R/05_setup.R", "R/06_load.R", "R/07_house.R", "R/08_text_helpers.R", "R/09_framework.R", "R/10_numbers.R", "R/11_workbook.R", "R/arc_map.R, R/arc_style.R",
+           "R/arc_report_quarto.css, R/_arc/arc-report.scss, R/mobile_toc.html, R/apa.csl", "_quarto.yml, R/inline_css.R", "references.bib", "data/exhibit_map.csv, data/corrections.csv", "R/cmp_bundle.R"),
+  `What the file does` = c("The paper: abstract, chapters, exhibits, appendix", "Copies the raw rows of the claims, the membership file and the dictionary from the database (read only)",
+                           "Copies the survey columns from the data store of the institute", "Decisions, cleaning and units of analysis", "Every table of the claims, in one list",
+                           "Prevalence of diagnosed asthma in Riskesdas 2018 and SKI 2023", "English labels of the categories", "Counts of the data features of Appendix A.4",
+                           "Packages, options and the ARC style", "Runs the cleaning, the tables and the labels", "Colours, chart theme without title, number formats, helper of the companion tables",
+                           "Number register, table helper, run information", "The conceptual diagram", "Every number quoted in the text", "Companion tables and workbook",
+                           "Map helper and ARC chart and table style", "House style of the page", "Quarto project and the step that inlines the style", "Sources cited",
+                           "Map of the exhibits and list of corrections", "Compares the tables with the earlier bundle"),
+  Reads = c("Everything below", "PostgreSQL (read only; password from the environment)", "The survey store (one variable gives the root)", "Raw extracts in data/", "Output of R/01_clean.R",
+            "Survey extracts in data/", "data/display_translation_en.json", "Objects of R/01_clean.R and R/02_tables.R", "R/arc_style.R", "R/01 to R/04b", "R/arc_style.R", "Nothing", "R/07_house.R",
+            "A, RK, SENS (R/06_load.R)", "List XL", "Nothing", "Nothing", "Rendered page", "Nothing", "Nothing", "Earlier bundle"),
+  Writes = c("report_asthma_EN.html; outputs/_numbers.csv", "data/*_raw.rds, data/*_candidates.rds", "data/community_*_raw.rds", "Objects in memory", "outputs/asthma_jkn_aggregates.rds, outputs/BUNDLE_CONTENTS.md",
+             "outputs/asthma_riskesdas.rds", "Nothing", "Nothing", "outputs/ folders", "Objects A, RK, SENS, pt", "Nothing", "outputs/_numbers.csv", "outputs/tables/framework_fig1.csv", "Nothing",
+             "outputs/tables/*.csv, outputs/asthma_jkn_companion_tables.xlsx", "Nothing", "Nothing", "Inlined style", "Nothing", "Nothing", "outputs/bundle_comparison.csv"),
+  check.names = FALSE))
+```
+
+*Note.* Exhibits made by each step are listed in @tbl-exhibit-map. *Source:* this study.

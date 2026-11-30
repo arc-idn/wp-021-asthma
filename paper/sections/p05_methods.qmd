@@ -1,0 +1,48 @@
+# Methods {#sec-methods}
+
+## Design and estimates {#sec-methods-design}
+
+The descriptive analysis of claims reports each estimate as a weighted point estimate or a count of the sample. The paper gives sample counts for weighted figures and flags estimates based on few sample events, such as deaths in one year, as imprecise. The paper computes no confidence interval or test. A difference between two groups is a difference in the sample and is read with the sample counts shown in the exhibit.
+
+## Rates and denominators {#sec-methods-rates}
+
+The annual national rate is the weighted number of patients served divided by the number of JKN members the national social security council publishes for the same year. JKN membership grew from `r N$mem15$text` million in 2015 to `r N$mem24$text` million in 2024. Rates by membership segment, island and province divide the number of patients served at any time from 2015 to 2024 by the number of members in the reference population described in @sec-data-source. The ten-year rate of all patients is `r N$tenyear_rate$text` per 100,000 members, compared with `r N$rate2024$text` for the national rate of 2024, so ten-year rates by group do not compare with the national rate for one year.
+
+## Equity measures {#sec-methods-equity}
+
+The representation index divides a group's share among patients by the group's share among members, so an index above 1 indicates over-representation among patients. The index is crude because the shares are not standardised for age and sex. A group with an older population carries a higher index when asthma is recorded more often at older ages.
+
+## Spending {#sec-methods-cost}
+
+Spending is the verified amount in rupiah of hospital claims with an asthma code, weighted by PSTV15. The amount covers the whole claim, not the part attributable to asthma, because the claims do not split amounts by diagnosis. Claims from first-level facilities have no amount in the sample. The concentration of spending is the share of the amount accounted for by patients ranked highest by amount among all patients with a positive amount.
+
+## Comparison with the community {#sec-methods-community}
+
+Community prevalence, based on Riskesdas 2018 and SKI 2023 microdata held at the institute, is the weighted share of respondents of all ages who report asthma diagnosed by a health worker. The comparison sets the weighted number of patients served in 2024 against the weighted number of respondents with diagnosed asthma. The survey and the claims describe different people under different definitions, so the comparison is between two populations and not a count of untreated people.
+
+## Assumptions {#sec-methods-assumptions}
+
+@tbl-assumptions lists each assumption, why each was made and what each affects. The analysis retains the assumptions from earlier analyses of the same data so the numbers agree with earlier results.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions of the analysis, the reason for each and the exhibits affected"
+# Table of the assumptions. Reads nothing; writes nothing.
+tab(data.frame(
+  Assumption = c("A1. Every inpatient claim with an asthma code is an exacerbation admission", "A2. The group of a patient is J46 when any claim carries J46",
+                 "A3. Death in hospital is the discharge status of the inpatient claim", "A4. Comorbidity is read from the main and the secondary diagnosis fields of the hospital claims of the patient",
+                 "A5. Lung-function testing and respiratory therapy are read from the name of the INA-CBG package", "A6. The age of a patient is the age in the first year with a claim",
+                 "A7. A new patient is a patient whose first claim in the series falls in the year, from 2016", "A8. The case fatality of a year is the weighted deaths divided by the weighted inpatient claims",
+                 "A9. The population of reference for group rates is the latest record of every member in the file"),
+  `Reason` = c("The claims do not show the reason for an admission, and asthma is a condition for which admission is used as an indicator of primary care performance",
+               "A patient moves between groups over ten years, and the highest severity is kept", "The membership file records the year of death and not the date",
+               "The claims of the patient across years give the widest view of the other diseases", "The claims analysed carry the name of the package",
+               "One age for each patient, taken at the first service", "The series starts in 2015, so earlier care is invisible", "The weights scale each claim to the national projection",
+               "The same members are the denominator for every group"),
+  `Affects` = c("Admissions, length of stay, case fatality, return to hospital, spending", "Diagnostic groups, @tbl-strata and @fig-prev-grp", "Case fatality by age and year, @sec-rq4",
+                "Comorbidity, @sec-rq5", "@sec-rq3, @sec-rq6", "Age and sex exhibits, @sec-rq1", "New patients, @fig-incidence", "@fig-cfr-year",
+                "Rates by segment, island and province, @sec-rq7"),
+  check.names = FALSE))
+```
+
+*Note.* Assumptions A1, A4 and A8 most limit interpretation of the results. @sec-discussion-limits discusses all three. *Source:* this study.

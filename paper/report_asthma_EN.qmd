@@ -1,0 +1,132 @@
+---
+title: "Asthma in Indonesia's National Health Insurance, 2015-2024"
+subtitle: "Patients served, care received, admissions, spending and equity, in the BPJS Kesehatan sample of national health insurance claims"
+author: "ARC Research Center, Non-Communicable Diseases"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Asthma in JKN, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Asthma in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open "NCD-I-01.Rproj" (in the parent folder) in RStudio.
+  2. Open this file, analysis/report_asthma_EN.qmd, and press Render (or run quarto render report_asthma_EN.qmd in the analysis folder).
+     Output: analysis/report_asthma_EN.html. The numbers behind every exhibit go to analysis/outputs/tables/, one workbook of them to
+     analysis/outputs/asthma_jkn_companion_tables.xlsx, the figures to analysis/outputs/figures/, and the register of every number in the text to
+     analysis/outputs/_numbers.csv. The render takes about two minutes and needs no database and no password.
+  The paper starts from the raw extracts of the claims and of the survey columns in data/. Refreshing the extracts (only if the source changes) needs
+  database read access (R/00_extract.R) or the data store of the institute (R/00_extract_community.R) and is run by an authorised person.
+
+FLOW
+  data/*_raw.rds, data/*_candidates.rds, lookups     raw rows of the claims, the membership file and the survey columns
+  R/01_clean.R         every decision (section 1), cleaning of claims, patients and population references
+  R/02_tables.R        every table of the claims, in one list A (also written to outputs/asthma_jkn_aggregates.rds)
+  R/03_community.R     prevalence of diagnosed asthma in Riskesdas 2018 and SKI 2023, list RK
+  R/04_labels_en.R, R/04b_sensitivity.R   English labels; counts of the data features of Appendix A.4 (list SENS)
+  R/05_setup.R         packages, options, ARC style (R/arc_style.R)
+  R/06_load.R          runs R/01 to R/04b
+  R/07_house.R         chart colours, chart without title, number formats, helper of the companion tables
+  R/08_text_helpers.R  number register of the text, table helper, run information
+  R/09_framework.R     the conceptual diagram
+  R/10_numbers.R       every number quoted in the text, registered once
+  R/11_workbook.R      companion tables and workbook
+  sections/*.qmd       the chapters of the paper; references.bib and R/apa.csl the sources and their style
+  outputs/             everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the document),
+# then runs the steps of the paper in order. Reads data/ and R/; writes outputs/.
+stopifnot(file.exists("report_asthma_EN.qmd"))
+source(file.path("R", "05_setup.R"))             # step 5: packages, options, ARC style
+source(file.path("R", "06_load.R"))              # step 6: cleaning, tables of the claims and of the survey, data features, English labels
+source(file.path("R", "07_house.R"))             # step 7: chart colours, chart without title, number formats, helper of the companion tables
+source(file.path("R", "08_text_helpers.R"))      # step 8: number register, table helper, run information
+source(file.path("R", "09_framework.R"))         # step 9: the conceptual diagram
+source(file.path("R", "10_numbers.R"))           # step 10: every number quoted in the text, registered once
+source(file.path("R", "11_workbook.R"))          # step 11: companion tables and workbook
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%", fig.path = "outputs/figures/")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 6, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Non-Communicable Diseases.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Guidelines recommend regular inhaled treatment for asthma, a chronic airway disease, and admission for asthma is used as a sign of weak primary care [@reddel2022; @rosano2013]. Little is known from JKN claims about how many patients with asthma the scheme serves, where the patients receive care, how the patients fare in hospital and what the care costs. The study described patients with asthma served by JKN from 2015 to 2024 and compared patients served with asthma diagnosed in national surveys.
+
+**Methods.** The analysis used the regular sample of the BPJS Kesehatan Sample Data, a one per cent sample of households. The sample included `r N$n_cohort$text` patients with a claim coded J45 or J46 in a first-level facility or a hospital, weighted to `r N$wt_cohort$text` patients in the national projection of JKN members. The analysis counted patients served annually and calculated the rate per 100,000 members. The analysis described age, sex, residence, level of care and referral. Measures included claims for lung-function tests and respiratory therapy, admissions, length of stay, return to hospital within 30 days, death in hospital, recorded comorbidity and the verified amount of hospital claims. The analysis compared rates by membership segment, island and province, and compared patients served with asthma diagnosed by a health worker in the 2018 and 2023 surveys.
+
+**Findings.** The weighted number of patients served rose from `r N$y2015$text` in 2015 to `r N$y2024$text` in 2024. The rate per 100,000 members was `r N$rate2018$text` in 2018 and `r N$rate2024$text` in 2024. Children under 15 years accounted for `r N$paed_pct$text` of patients, women for `r N$female_pct$text`, and patients aged 15 to 44 years for `r N$age_1544$text`. Of the patients, `r N$cov_fktp_only$text` appeared only in first-level facilities, and outpatient claims accounted for `r N$pct_claims_out$text` of hospital claims. Weighted admissions rose from `r N$adm_w2015$text` in 2015 to `r N$adm_w2024$text` in 2024. The median stay was `r N$los_med$text` days, and `r N$re30$text` of admissions were followed by another within 30 days. The case fatality in hospital was `r N$cfr$text` overall and `r N$cfr_65$text` at 65 years or more. Among patients, `r N$pct_spiro$text` had a lung-function test claim and `r N$pct_neb$text` had a respiratory-therapy claim. Upper respiratory infection, hypertension and pneumonia were the most frequently recorded other diseases. The verified amount of hospital claims was IDR `r N$cost_total_tn$text` trillion over the ten years. Inpatient claims accounted for `r N$cost_inp_share$text` of the amount, and the highest 10% of patients accounted for `r N$par10$text`. The ten-year rate per 1,000 members was `r N$seg_ppu$text` in the wage-earner segment and `r N$seg_apbd$text` in the locally subsidised segment. The ten-year rate per 100,000 members was `r N$sri_mp$text` in Maluku and Papua against `r N$sri_bali$text` in Bali and Nusa Tenggara. Diagnosed asthma in the community was `r N$rk23$text` in 2023, about `r N$rk23_n$text` people. Patients served in 2024 were `r N$served_vs_rk$text` of the community estimate.
+
+**Interpretation.** **JKN serves a growing number of patients with asthma, mostly outside admission, but the claims show few lung-function tests and a rising number of admissions. The claims also show large differences by membership segment and region, and cannot show whether patients receive inhaled controller treatment.** JKN serves far fewer patients than the number with asthma diagnosed in the community, and claims and surveys cannot be linked by person, so the difference is not a count of untreated people. The coding of every inpatient claim as an exacerbation, the package names that can be read only from 2017 and the partial record of deaths limit the figures. Records of drugs dispensed, lung-function test results and deaths would show whether care follows the guidelines.
+
+**Keywords:** asthma; national health insurance; claims data; hospital admission; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.6 Revision history {.unnumbered #sec-app-revisions}
+
+**The paper is revised in numbered editions, and the table lists what changed in each edition.** The numbers of figures and tables in the rows of the earlier editions are the numbers of those editions.
+
+```{r}
+#| label: tbl-revisions
+#| tbl-cap: "Revision history"
+# Revision history table. Editions 1 to 3 are as published; the row of edition 4 lists the changes of structure, text and labels. Reads nothing; writes nothing.
+tab(data.frame(
+  Edition = as.character(1:6),
+  Date = c("29 August 2026", "8 September 2026", "15 October 2026", "20 November 2026", "24 November 2026", "26 November 2026"),
+  Changes = c(
+    "First edition: ten-year weighted analysis of asthma in JKN claims with the Riskesdas 2018 and SKI 2023 triangulation.",
+    "Executable edition: the report renders from the engine bundle deposited on the card, replacing the code-echo edition. Content unchanged.",
+    "Cleaning and analysis re-run from the raw extracts in the Project Center folder; ARC house layout, pillar boxes and tabs, and centre palette. Estimates unchanged from edition 2. Corrections of text approved on 10 October (limitations 8 and 9: claims and survey do not link at the level of the person, and every inpatient asthma admission enters the exacerbation proxy).",
+    paste("Rewritten as a paper organised by eight research questions: Introduction, Conceptual framework and hypotheses, Data, Methods, Results, Discussion, Data still required and Answers to the research questions, with an abstract, a list of checked sources, a code map and this history; ARC page style in the palette of the non-communicable diseases; no code is shown on the page.",
+          "Every number in the text comes from the number register, and every exhibit of the earlier editions is kept (Appendix A.3). Figures carry no title of their own, and the caption holds title, unit, limit and source.",
+          "Corrections of text and labels, earlier statement to new statement, are in @tbl-corrections; every table has the numbers of the earlier edition. Two tables are new, the patients by level of care and the hospital claims by diagnosis field, and Appendix A.4 sizes four data features that the earlier editions did not show.",
+          "English wording revised for the reader in a language pass with Codex Luna, and every change was read against the earlier text."),
+    "Reader language: builder terms and references to builder appendices removed from the reader's text; no number changed.",
+    "English wording revised throughout under the ARC Editorial Standard (substantive prose edit). Numbers, exhibits and pages unchanged."),
+  check.names = FALSE))
+```
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion tables (outputs/tables/*.csv and the workbook).
+write_numbers()
+write_companion()
+```

@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Asthma in Indonesia’s National Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/21/"
+repository-code: "https://github.com/arc-idn/wp-021-asthma"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Non-Communicable Diseases"
+abstract: "Guidelines recommend regular inhaled treatment for asthma, a chronic airway disease, and admission for asthma is used as a sign of weak primary care (Reddel et al., 2022; Rosano et al., 2013). Little is known from JKN claims about how many patients with asthma the scheme serves, where the patients receive care, how the patients fare in hospital and what the care costs. The study described patients with asthma served by JKN from 2015 to 2024 and compared patients served with asthma diagnosed in national surveys."
+keywords:
+  - "JKN Services"
+  - "asthma"
+  - "exacerbation"
+  - "respiratory"
+  - "JKN"
+  - "utilisation"
+preferred-citation:
+  type: report
+  title: "Asthma in Indonesia’s National Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Non-Communicable Diseases"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "21"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/21/"
+  license: CC-BY-4.0

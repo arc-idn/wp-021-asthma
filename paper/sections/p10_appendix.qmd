@@ -1,0 +1,497 @@
+# Appendix {.unnumbered #sec-appendix}
+
+## A.1 Companion tables {.unnumbered #sec-app-tables}
+
+The companion tables give the numbers behind the Results figures and include cited tables absent from the Results.
+
+### Patients served (RQ1) {.unnumbered}
+
+```{r}
+#| label: tbl-prev-year
+#| tbl-cap: "**Asthma served prevalence by year.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Served prevalence by year: table "Table A1. Asthma served prevalence by year".
+# Reads A$prev_year_total, A$served_rate_year (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$prev_year_total |>
+  mutate(rate = A$served_rate_year$rate_per100k) |>
+  transmute(
+    Year = yr, `Sample` = fmt(raw_pts), `Weighted` = fmt(wt_pts),
+    `Per 100k JKN members` = sprintf("%.0f", rate)
+  )
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-incidence
+#| tbl-cap: "**New asthma served incidence by year.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Incidence (new served cases): table "Table A2. New asthma served incidence by year".
+# Reads A$incidence (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$incidence |> transmute(Year = yr, `Sample` = fmt(raw_new), `Weighted` = fmt(wt_new))
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-prev-grp
+#| tbl-cap: "**Total patient-years by diagnostic group.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Diagnostic composition by year: table "Table A3. Total patient-years by diagnostic group".
+# Reads A$prev_year (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$prev_year |>
+  group_by(grp) |>
+  summarise(`Total weighted` = sum(wt_pts), .groups = "drop") |>
+  mutate(`Total weighted` = fmt(`Total weighted`)) |>
+  rename(`Group` = grp)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-geo-island
+#| tbl-cap: "**Asthma patient distribution by island.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# By island: table "Table A4. Asthma patient distribution by island".
+# Reads A$geo_island (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$geo_island |> transmute(
+  Island = island, Sample = fmt(raw_pts), Weighted = fmt(wt_pts),
+  Percent = sprintf("%.1f%%", pct)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-geo-prov
+#| tbl-cap: "**Top 15 provinces (asthma patients served).** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Provinces (top 15): table "Table A5. Top 15 provinces (asthma patients served)".
+# Reads A$geo_prov (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$geo_prov |>
+  filter(prov_name != "Tidak diketahui") |>
+  head(15) |>
+  transmute(
+    Province = prov_name, Island = island, Sample = fmt(raw_pts), Weighted = fmt(wt_pts),
+    Percent = sprintf("%.1f%%", pct)
+  )
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-sr-year
+#| tbl-cap: "**Served rate per 100k JKN members.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Served rate per 100k members (by year): table "Table A6. Served rate per 100k JKN members".
+# Reads A$served_rate_year (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$served_rate_year |> transmute(
+  Year = yr, `Served (weighted)` = fmt(wt_pts),
+  `JKN members (million)` = sprintf("%.1f", jkn / 1e6), `Per 100k` = sprintf("%.0f", rate_per100k)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-age-dist
+#| tbl-cap: "**Age distribution of asthma patients.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Age distribution: table "Table B1. Age distribution of asthma patients".
+# Reads A$age_dist (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$age_dist |> transmute(
+  `Age group` = age_kat, Sample = fmt(raw_pts), Weighted = fmt(wt_pts),
+  Percent = sprintf("%.1f%%", pct)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-sex-dist
+#| tbl-cap: "**Sex distribution of asthma patients.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Sex: table "Table B2. Sex distribution of asthma patients".
+# Reads A$sex_dist (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$sex_dist |> transmute(
+  `Sex` = sex_lab, Sample = fmt(raw_pts), Weighted = fmt(wt_pts),
+  Percent = sprintf("%.1f%%", pct)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-age-sex
+#| tbl-cap: "**Age x sex.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Age x sex: table "Table B3. Age x sex".
+# Reads A$age_sex (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$age_sex |> transmute(
+  `Age` = age_kat, `Sex` = sex_lab, Weighted = fmt(wt_pts),
+  `Percent (within age)` = sprintf("%.1f%%", pct)
+)
+gt(tt) |>
+  gfmt()
+```
+
+### Level of care and referral (RQ2) {.unnumbered}
+
+```{r}
+#| label: tbl-setting
+#| tbl-cap: "**Outpatient vs inpatient (volume).** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Outpatient vs inpatient (OP vs IP): table "Table C5. Outpatient vs inpatient (volume)".
+# Reads A$setting_split (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$setting_split |> transmute(Setting = setting, Sample = fmt(raw), Weighted = fmt(wt))
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-util
+#| tbl-cap: "**Utilisation by level per year.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Utilisation by level per year: table "Table C6. Utilisation by level per year".
+# Reads A$util_year (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$util_year |> transmute(Year = yr, Level = level, Sample = fmt(raw_visits), Weighted = fmt(wt_visits))
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-owner
+#| tbl-cap: "**Facility ownership (FKRTL claims).** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Facility ownership and emergency department: table "Table C7. Facility ownership (FKRTL claims)".
+# Reads A$ownership (built by R/02_tables.R). Numbers shown are written to outputs/tables/15_kepemilikan_igd.csv.
+addXL("15_kepemilikan_igd", A$ownership)
+tt <- A$ownership |> transmute(Ownership = owner, Sample = fmt(raw), Weighted = fmt(wt))
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-referral
+#| tbl-cap: "**Referring facility type (asthma inpatient).** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Referral via FKTP and referrer type: table "Table F1. Referring facility type (asthma inpatient)".
+# Reads A$referral_rate_year, A$referrer_type (built by R/02_tables.R). Numbers shown are written to outputs/tables/24_rujukan_tahun.csv.
+addXL("24_rujukan_tahun", A$referral_rate_year)
+tt <- A$referrer_type |>
+  head(8) |>
+  transmute(
+    `Referrer` = perujuk, `Claims (sample)` = fmt(raw),
+    Percent = sprintf("%.1f%%", pct)
+  )
+gt(tt) |>
+  gfmt()
+```
+
+### Lung-function tests and respiratory therapy (RQ3) {.unnumbered}
+
+```{r}
+#| label: tbl-spiro
+#| tbl-cap: "**Claims for lung-function tests per year (proxy).** The package is a lung-function test procedure, and the claims are a lower bound of testing. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Lung-function test coverage (spirometry, proxy): table "Table B4. Lung-function test claims per year (proxy)".
+# Reads A$spiro_year (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$spiro_year |> transmute(
+  Year = yr, `Lung-function test claims (sample)` = fmt(raw_spiro),
+  `Weighted` = fmt(wt_spiro), `Unique patients` = fmt(raw_pts)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-neb
+#| tbl-cap: "**Claims for respiratory therapy per year (proxy).** The package is a respiratory-therapy procedure, including nebulisation; the claims mark reliever treatment and not inhaled corticosteroids. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Respiratory-therapy/nebulisation access (reliever proxy): table "Table B5. Respiratory-therapy/nebulisation claims per year (reliever proxy)".
+# Reads A$resp_ther_year (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$resp_ther_year |> transmute(
+  Year = yr, `Respiratory-therapy claims (sample)` = fmt(raw_neb),
+  `Weighted` = fmt(wt_neb), `Unique patients` = fmt(raw_pts)
+)
+gt(tt) |>
+  gfmt()
+```
+
+### Admissions, stay, return and death (RQ4) {.unnumbered}
+
+```{r}
+#| label: tbl-exac-adm
+#| tbl-cap: "**Inpatient claims with an asthma code per year.** Weighted admissions and sample claims. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Exacerbation admission trend: table "Table C1. Asthma exacerbation admissions per year (ACSC)".
+# Reads A$exac_admit_year (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$exac_admit_year |> transmute(
+  Year = yr, `Admissions (sample)` = fmt(raw_adm),
+  `Admissions (weighted)` = fmt(wt_adm), `Patients` = fmt(raw_pts), `Admissions/patient` = sprintf("%.2f", adm_per_pt)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-exac-prev
+#| tbl-cap: "**Patients with an exacerbation admission per year.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Patients with an exacerbation per year: table "Table C2. Patients with an exacerbation admission per year".
+# Reads A$exac_prev_year (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$exac_prev_year |> transmute(Year = yr, Sample = fmt(raw_pts), Weighted = fmt(wt_pts))
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-los
+#| tbl-cap: "**Length of stay by diagnostic group.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# LOS by diagnostic group: table "Table C3. Length of stay by diagnostic group".
+# Reads A$los (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$los |>
+  filter(!is.na(grp), n_inp >= 30) |>
+  transmute(
+    Group = grp, `Inpatient episodes` = fmt(n_inp), `Mean LOS` = sprintf("%.1f", mean_los),
+    `Median` = sprintf("%.0f", median_los), `IQR` = sprintf("%.0f-%.0f", q1, q3)
+  )
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-los-class
+#| tbl-cap: "**Length of stay by hospital class.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# LOS by hospital class: table "Table C4. Length of stay by hospital class".
+# Reads A$los_class (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$los_class |>
+  filter(n_inp >= 30) |>
+  transmute(
+    `Hospital class` = kelas_rs, `Inpatient episodes` = fmt(n_inp), `Mean LOS` = sprintf("%.1f", mean_los),
+    `Median` = sprintf("%.0f", median_los)
+  )
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-readmit
+#| tbl-cap: "**Return to hospital after an asthma admission.** Share of inpatient claims followed by another asthma admission within 30 and 90 days. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# 30-day readmission per year: table "Table D1. Post-asthma-admission readmission (overall)".
+# Reads A$readmit (built by R/02_tables.R). Numbers shown are written to outputs/tables/17_readmisi_overall.csv.
+tt <- data.frame(
+  Indicator = c("Index admissions (sample)", "30-day readmission", "90-day readmission"),
+  Value = c(fmt(A$readmit$n_index), sprintf("%.1f%%", A$readmit$pct_30d), sprintf("%.1f%%", A$readmit$pct_90d))
+)
+addXL("17_readmisi_overall", tt)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-cfr-age
+#| tbl-cap: "**Case fatality in hospital by age group.** Inpatient claims, deaths and share that ended in death. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# CFR by age: table "Table D2. In-hospital CFR by age".
+# Reads A$cfr_age (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$cfr_age |> transmute(
+  `Age group` = age_band, `Inpatient episodes` = fmt(n_inp),
+  `Deaths` = fmt(n_death), `Case fatality` = sprintf("%.2f%%", cfr_pct)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-cfr-year
+#| tbl-cap: "**Deaths in hospital per year and weighted case fatality.** Sample deaths, weighted deaths and weighted case fatality. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# CFR per year: table "Table D3. Asthma in-hospital deaths per year".
+# Reads the cleaned objects. The caption in the text carries the title and the source.
+d <- A$mort_inhosp |>
+  left_join(A$util_year |> filter(lvl == "fkrtl_inp") |> transmute(yr, n_inp_wt = wt_visits), by = "yr") |>
+  mutate(cfr = round(100 * wt_deaths / n_inp_wt, 2)) # the same table as the figure of the case fatality by year
+tt <- d |> transmute(
+  Year = yr, `In-hospital deaths (sample)` = fmt(raw_deaths), `Weighted` = fmt(wt_deaths),
+  `Case fatality` = sprintf("%.2f%%", cfr)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-cfr-exac
+#| tbl-cap: "**Case fatality by admission type.** Inpatient claims, deaths and share that ended in death. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# CFR by admission type: table "Table D4. CFR by admission type".
+# Reads A$cfr_exac (built by R/02_tables.R). Numbers shown are written to outputs/tables/20_cfr_jenis_admisi.csv.
+tt <- A$cfr_exac |> transmute(
+  `Admission type` = disp_acsc(grp), `Inpatient episodes` = fmt(n_inp), `Deaths` = fmt(n_death),
+  `Case fatality` = sprintf("%.2f%%", cfr_pct)
+)
+addXL("20_cfr_jenis_admisi", A$cfr_exac)
+gt(tt) |>
+  gfmt()
+```
+
+### Other diseases (RQ5) {.unnumbered}
+
+```{r}
+#| label: tbl-comorbid
+#| tbl-cap: "**Other diseases recorded for the patients.** Patients with the disease recorded in a hospital claim, and share of all patients. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Main comorbidities: table "Table E1. Asthma patient comorbidities (ICD-10)".
+# Reads A$comorbid (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$comorbid |> transmute(
+  Comorbidity = komorbid, `Patients (sample)` = fmt(n_pts),
+  Percent = sprintf("%.1f%%", pct)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-comorbid-count
+#| tbl-cap: "**Distribution of comorbidity count.** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Number of comorbidities (multimorbidity): table "Table E2. Distribution of comorbidity count".
+# Reads A$comorbid_count (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$comorbid_count |> transmute(
+  `Number of comorbidities` = n_komorbid, `Patients (sample)` = fmt(n_pts),
+  Percent = sprintf("%.1f%%", pct)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-top-sdx
+#| tbl-cap: "**Most frequent secondary diagnoses on the hospital claims of the patients.** Sample claims by ICD-10 code. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Top secondary diagnoses (ICD-10): table "Table E3. Top secondary diagnoses (ICD-10)".
+# Reads A$top_sdx (built by R/02_tables.R). Numbers shown are written to outputs/tables/23_top_sdx.csv.
+tt <- A$top_sdx |>
+  mutate(n_claims = as.numeric(n_claims)) |>
+  transmute(
+    `ICD-10 code` = code, `Name` = ifelse(is.na(name), "(unmapped)", name),
+    `Claims (sample)` = fmt(n_claims)
+  )
+addXL("23_top_sdx", A$top_sdx |> mutate(n_claims = as.numeric(n_claims)))
+gt(tt) |>
+  gfmt()
+```
+
+### Spending (RQ6) {.unnumbered}
+
+```{r}
+#| label: tbl-cost-year
+#| tbl-cap: "**Verified amount of hospital claims per year.** Weighted, in billion rupiah, with the mean and the median claim. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Cost trend by year: table "Table G1. Asthma cost per year (FKL48)".
+# Reads A$cost_year (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$cost_year |> transmute(
+  Year = yr, `Claims (sample)` = fmt(n_claims),
+  `Total (billion IDR)` = sprintf("%.1f", total_bil_idr), `Mean/claim (IDR)` = fmt(mean_cost),
+  `Median (IDR)` = fmt(median_cost)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-cost-setting
+#| tbl-cap: "**Verified amount by service category.** Weighted, in billion rupiah. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Cost by service category: table "Table G2. Cost by service category".
+# Reads A$cost_setting (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$cost_setting |> transmute(
+  Category = disp_acsc(kategori), `Claims (sample)` = fmt(n_claims),
+  `Total (billion IDR)` = sprintf("%.2f", total_bil_idr), `Mean/claim (IDR)` = fmt(mean_cost)
+)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-cbg-top
+#| tbl-cap: "**INA-CBG packages with the largest amounts.** Weighted amount and mean claim; the packages of 2015 and 2016 appear by number only. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Highest-cost INA-CBG packages: table "Table G3. Highest-cost INA-CBG (asthma)".
+# Reads A$cbg_top (built by R/02_tables.R). Numbers shown are written to outputs/tables/28_cbg_top.csv.
+tt <- A$cbg_top |>
+  head(15) |>
+  transmute(
+    `INA-CBG` = cbg_disp(rc(str_to_title(cbg), display_map)), `Claims` = fmt(n_claims),
+    `Total (billion IDR)` = sprintf("%.2f", total_bil_idr), `Mean (IDR)` = fmt(mean_cost)
+  )
+addXL("28_cbg_top", A$cbg_top)
+gt(tt) |>
+  gfmt()
+```
+
+```{r}
+#| label: tbl-pareto
+#| tbl-cap: "**Cost concentration (Pareto).** Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Cost concentration (Pareto): table "Table G4. Cost concentration (Pareto)".
+# Reads A$pareto (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$pareto |> transmute(`Top % of patients` = sprintf("%d%%", top_pct), `Cost share` = sprintf("%.1f%%", spend_share))
+gt(tt) |>
+  gfmt()
+```
+
+### Equity (RQ7) {.unnumbered}
+
+```{r}
+#| label: tbl-ses
+#| tbl-cap: "**Patients served per 1,000 members by membership segment.** Patients served at any time from 2015 to 2024, weighted, and members of the reference population. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Membership-segment gradient: table "Table H1. Asthma served rate by membership segment".
+# Reads A$ses_gradient (built by R/02_tables.R). The caption in the text carries the title and the source.
+tt <- A$ses_gradient |> transmute(
+  Segment = segmen, Category = pbi, `Served (weighted)` = fmt(ast_wt),
+  `Per 1,000 members` = sprintf("%.2f", rate_per1000)
+)
+gt(tt) |>
+  gfmt()
+```
+
+## A.2 Corrections of the earlier text {.unnumbered #sec-app-corrections}
+
+**The text of the earlier editions is corrected in 22 places, and no number changed.** @tbl-corrections lists each earlier statement, the statement of this edition and the reason. The corrections concern statements that the claims cannot show, labels that did not match the claims counted, and one statement that the figures of the paper contradict.
+
+```{r}
+#| label: tbl-corrections
+#| tbl-cap: "Corrections of the text of the earlier editions, earlier statement to new statement"
+# Corrections of text and labels, earlier statement to new statement. Reads nothing; writes nothing.
+corr <- read.csv("data/corrections.csv", stringsAsFactors = FALSE, check.names = FALSE)
+tab(corr)
+```
+
+*Note.* Every correction changes a sentence or a label only; the numbers of the tables are those of the earlier editions. *Source:* this study.
+
+## A.3 Where the exhibits of the earlier edition went {.unnumbered #sec-app-exhibits}
+
+**All `r nrow(read.csv("data/exhibit_map.csv"))` exhibits of the earlier edition are kept.** @tbl-exhibit-map lists each exhibit of the earlier edition, the exhibit of this edition and the place where the exhibit stands. Exhibits of the Results are figures and tables that answer a question; the other tables are in Appendix A.1.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and the place of each in this edition"
+# Exhibit map. Reads data/exhibit_map.csv; writes nothing.
+em <- read.csv("data/exhibit_map.csv", stringsAsFactors = FALSE, check.names = FALSE)
+tab(em)
+```
+
+*Note.* Earlier exhibit means the label of the exhibit in the earlier edition. *Source:* this study.
+
+## A.4 Size of the data features {.unnumbered #sec-app-sizes}
+
+**Four tables describe data features that limit interpretation of the results.** @tbl-fields-year shows the claims with an empty main diagnosis field and with a package that holds a number only, by year. @tbl-comorb-denominator reports shares of recorded comorbidity for both denominators. @tbl-stable shows patients seen in both periods (2016 or earlier and 2023 or later).
+
+```{r}
+#| label: tbl-fields-year
+#| tbl-cap: "Hospital claims with an asthma code: claims with an empty main diagnosis field and claims whose INA-CBG package holds a number only, by year"
+# Fields of the hospital claims that are empty or hold codes only, by year. Reads SENS (R/04b_sensitivity.R); writes outputs/tables/A4_fields_year.csv.
+fy2 <- SENS$fields_year
+addXL("A4_fields_year", fy2)
+tab(data.frame(Year = fy2$yr, Claims = fmt(fy2$claims), `Empty main diagnosis field` = fmt(fy2$empty_main), `Share (%)` = fx(fy2$pct_empty_main, 1),
+               `Package with a number only` = fmt(fy2$code_only_pkg), `Share of claims (%)` = fx(fy2$pct_code_only_pkg, 1), check.names = FALSE))
+```
+
+*Note.* The table covers sample claims with code J45 or J46 in any diagnosis field. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; this study.
+
+```{r}
+#| label: tbl-comorb-denominator
+#| tbl-cap: "Share of the patients with a recorded disease, by denominator"
+# Shares of recorded comorbidity divided by all patients and by the patients with a hospital claim. Reads SENS (R/04b_sensitivity.R); writes outputs/tables/A4_comorbid_denominator.csv.
+cdn <- SENS$comorb
+addXL("A4_comorbid_denominator", cdn)
+tab(data.frame(Disease = cdn$komorbid, `Patients with the disease (sample)` = fmt(cdn$n_pts), `Share of all patients (%)` = fx(cdn$pct_all, 1),
+               `Share of patients with a hospital claim (%)` = fx(cdn$pct_hosp, 1), check.names = FALSE))
+```
+
+*Note.* The patient total is `r N$n_cohort$text`, including `r N$n_hosp_pts$text` with a hospital claim. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; this study.
+
+```{r}
+#| label: tbl-stable
+#| tbl-cap: "Patients seen in both 2016 or earlier and 2023 or later, by year"
+# Weighted patients of the stable group, by year. Reads A$stable_prev (R/02_tables.R); writes outputs/tables/A4_stable_cohort.csv.
+stb2 <- A$stable_prev
+addXL("A4_stable_cohort", stb2)
+tab(data.frame(Year = stb2$yr, `Patients (sample)` = fmt(stb2$raw_pts), `Patients (weighted)` = fmt(stb2$wt_pts), check.names = FALSE))
+```
+
+*Note.* The group consists of `r N$stable_n$text` patients in the sample with a claim in 2016 or earlier and in 2023 or later. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; this study.

@@ -1,0 +1,51 @@
+# Discussion {#sec-discussion}
+
+## Principal findings {#sec-discussion-principal}
+
+**JKN serves a growing number of patients with asthma, mostly outside inpatient care. The claims show few lung-function tests, a rising number of admissions and large differences by membership segment and region.** The weighted number of patients served rose from `r N$y2015$text` in 2015 to `r N$y2024$text` in 2024. The rate per 100,000 members was `r N$rate2024$text` in 2024, against a peak of `r N$rate_peak$text` in `r N$rate_peak_year$text`. Hospital outpatient claims account for `r N$pct_claims_out$text` of hospital claims. Of the patients, `r N$cov_fktp_only$text` appear only in first-level facilities and `r N$pct_spiro$text` have a lung-function test claim. Weighted admissions rose `r N$adm_fold$text`-fold, and the share of patients served with an admission rose from `r N$adm_share_pts15$text` to `r N$adm_share_pts24$text`. The ten-year rate of the wage-earner segment is `r N$seg_ratio$text` times the rate of the locally subsidised segment. Maluku and Papua have the lowest rate of the six island groups. Patients served in 2024 are `r N$served_vs_rk$text` of the people with diagnosed asthma in the 2023 survey.
+
+## Comparison with other studies {#sec-discussion-compare}
+
+**The fall in the number of patients in 2020 is larger than the fall reported for cardiovascular services in another JKN claims study.** The weighted number of patients with asthma fell `r N$fall_2020$text` in 2020. A claims study of referral hospitals found `r N$nug_fall$text` fewer patients using cardiovascular services in 2020 than in 2019 [@nugraheni2023]. The two studies use different samples and definitions. The asthma count includes patients seen in first-level facilities.
+
+**The sex pattern agrees with the literature, and the return to hospital cannot be compared directly.** Boys predominate in childhood and women in adulthood [@chowdhury2021]. The same reversal appears among patients served. In a Swedish register, `r N$ekstrom_re$text` of patients admitted for asthma were readmitted within twelve months [@ekstrom2021], compared with `r N$re30$text` within 30 days and `r N$re90$text` within 90 days in the sample. The follow-up windows differ. The claims count only later admissions with an asthma code.
+
+**The share of patients with a lung-function test claim is far below the share of testing reported in a Canadian community study.** In a Canadian study, `r N$aaron_test_in$text` of adults with confirmed asthma and `r N$aaron_test_out$text` of adults whose asthma was ruled out had been tested for airflow limitation when diagnosed [@aaron2017]. JKN claims record a test only when a hospital claim carries a test package. The claims miss tests at first-level facilities or within another package, so the two shares do not measure the same event.
+
+## Interpretation by hypothesis {#sec-discussion-hypotheses}
+
+**H1 is partly supported.** The number of patients rose to `r N$y2019$text` in 2019 and fell to `r N$y2020$text` in 2020 and `r N$y2021$text` in 2021 as expected. The stable group of patients shows the same fall. The rate per 100,000 members peaked at `r N$rate2018$text` in 2018 and was `r N$rate2019$text` in 2019, so the rate did not rise to 2019.
+
+**H2 is supported.** Children under 15 years are `r N$paed_pct$text` of the patients, and the group aged 15 to 44 years is the largest at `r N$age_1544$text`. Boys are `r N$male_514$text` of the patients aged 5 to 14 years, and women are `r N$female_1544$text` of the patients aged 15 to 44 years.
+
+**H3 is supported.** Of hospital claims, `r N$pct_claims_out$text` are outpatient claims. Lung-function test claims cover `r N$pct_spiro$text` of the patients and respiratory-therapy claims cover `r N$pct_neb$text`. The packages are readable only from 2017, so the paper cannot say whether testing rose before 2017.
+
+**H4 is partly supported.** The stay is short, with a median of `r N$los_med$text` days, and the share returning within 30 days is `r N$re30$text`. The case fatality rises from `r N$cfr_1544$text` at 15 to 44 years to `r N$cfr_65$text` at 65 years or more. The case fatality is `r N$cfr_sec$text` when asthma is recorded only as a secondary diagnosis, against `r N$cfr_main$text` when the code is in a main diagnosis field. Yearly case fatality varies widely and rests on few deaths, so the claims do not show a trend.
+
+**H5 is supported for respiratory and cardiometabolic diseases and for the rarity of atopic diseases.** The claims record upper respiratory infection, hypertension and pneumonia for `r N$co_J0006$text`, `r N$co_I1015$text` and `r N$co_J1218$text` of the patients, respectively, while allergic rhinitis is recorded for `r N$co_J30$text`. The shares are lower bounds, and the small share of allergic rhinitis may reflect coding as well as the disease.
+
+**H6 is supported.** Inpatient claims account for `r N$cost_inp_claims_pct$text` of claims and `r N$cost_inp_share$text` of the amount. The highest 10% of patients by amount account for `r N$par10$text` of the amount.
+
+**H7 is supported for segment and island, and the part that follows age was not tested.** The ten-year rate is `r N$seg_apbd$text` per 1,000 members in the locally subsidised segment against `r N$seg_ppu$text` in the wage-earner segment, and `r N$sri_mp$text` per 100,000 in Maluku and Papua against `r N$sri_bali$text` in Bali and Nusa Tenggara. The rates are crude, so the paper cannot say how much of the gap follows age or need.
+
+**H8 is supported for the national gap, and the provincial pattern is mixed.** Patients served in 2024 are `r N$served_vs_rk$text` of the people with diagnosed asthma in 2023. Yogyakarta has the highest community prevalence and the third highest rate of patients served. The other provinces with the highest rates of patients served do not appear in the top three for community prevalence.
+
+## Limitations {#sec-discussion-limits}
+
+**The claims describe patients served by JKN for asthma and do not describe asthma prevalence.** Patients who never use a service that files a claim and patients who use services outside JKN are absent. The claims cannot be linked to the surveys, so the community comparison uses two distinct populations.
+
+**The claims do not observe controller treatment, and the proxies for tests and therapy are administrative.** The INA-CBG packages do not identify inhaled corticosteroids, and a package name does not give the test result. The package names are readable only from 2017.
+
+**The exacerbation proxy counts every inpatient claim with an asthma code.** The proxy includes the `r N$inp_sec$text` claims (`r N$inp_sec_pct$text` of inpatient claims) with asthma recorded only as a secondary diagnosis. An admission alone does not establish preventability. Admissions treated as outpatients or in a first-level facility are absent.
+
+**Death is observed only in hospital and as a year in the membership file.** Yearly case fatality is based on `r N$dth_raw_min$text` to `r N$dth_raw_max$text` deaths in the sample, and weighted case fatality is higher than case fatality in the sample.
+
+**The sample supports weighted national trends and rates, and sparse provincial estimates need caution.** The ten-year rates by segment, island and province divide by a reference population larger than the membership of 2024, so the rates are not comparable with the national rate of one year. The shares of recorded comorbidity use all patients as the denominator, including patients seen only in first-level facilities, and the group of three or more comorbidities includes `r N$cc_unknown$text` patients with an unknown count.
+
+**The verified amount is the amount of the whole claim.** The verified amount includes the cost of conditions other than asthma on the same claim, and claims from first-level facilities carry no amount in the sample.
+
+## Implications for JKN and programme monitoring {#sec-discussion-implications}
+
+**The claims support four indicators for BPJS Kesehatan and the Ministry of Health to follow every year.** The indicators are the rate of patients served per 100,000 members, the admission share among patients served, the share of patients with a lung-function test claim, and rates by membership segment and province. The share of the patients served with an admission rose from `r N$adm_share_pts15$text` to `r N$adm_share_pts24$text`, and an admission costs `r N$cost_ratio$text` times an outpatient claim, so the share bears directly on spending.
+
+**Two additions to the data would turn the claims into a measure of the quality of asthma care.** Dispensing records linked to the member number would show whether patients receive inhaled controller treatment, and the guideline places inhaled controller treatment at the centre of care [@reddel2022]. A record that separates the main and the secondary diagnosis in every year would show which admissions are for asthma. Differences by segment and island are a reason to follow the indicators by group.

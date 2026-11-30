@@ -1,0 +1,62 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+A patient with asthma appears in claims only when the patient uses a covered service and the diagnosis is coded (@fig-framework). Claims therefore reflect four aspects of care, namely contacts with first-level facilities, hospital outpatient visits and admissions, the amount paid for each hospital claim, and deaths recorded in hospital. Claims do not record prescribed drugs, symptoms or lung-function test results. Each hypothesis states the pattern expected in claims if the care pathway in @sec-intro describes JKN care, and identifies where the pattern would appear. The authors wrote the hypotheses after seeing earlier results from the same data and tested each hypothesis by describing the sample.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**Conceptual framework: the care pathway of a patient with asthma in JKN, what claims record at each step and what lies outside claims.** The diagram is conceptual and no arrow was estimated. The hypotheses H1 to H8 are stated in @tbl-hypotheses, and the tag above each step shows the hypotheses that the step carries. Source: framework developed for this paper from the literature cited in @sec-intro."
+#| fig-width: 9
+#| fig-height: 5
+# Conceptual diagram of the care pathway; uses no data. Reads R/09_framework.R; writes outputs/tables/framework_fig1.csv.
+f_framework()
+```
+
+**The number of patients served rises with membership and falls in the pandemic years (H1).** JKN membership and use of hospital services grew over the period [@agustina2019], so the number of patients and the rate per 100,000 members are expected to rise from 2015 to 2019. The number of patients should fall in 2020 and 2021 because a claims study found `r N$nug_fall$text` fewer patients used cardiovascular services in referral hospitals in 2020 than in 2019 [@nugraheni2023].
+
+**Patients are mostly children and young adults, with boys predominating among children and women among adults (H2).** Boys have a higher prevalence of asthma in childhood, while women have a higher prevalence and severity in adult life [@chowdhury2021]. Children and young adults are therefore expected to make up a large share of patients, and the sex ratio is expected to reverse between childhood and adult life.
+
+**First-level facilities and hospital outpatient clinics provide most care, and objective testing is rarely recorded (H3).** Guidelines place long-term management in outpatient care and describe regular review as essential [@reddel2022]. Admissions are therefore expected to account for a minority of hospital claims. Lung-function testing is the objective basis of diagnosis, and testing was less frequent among adults whose asthma was later ruled out [@aaron2017]. Claims with a lung-function test package are therefore expected to cover a small share of patients, and respiratory-therapy packages mark reliever treatment in hospital and are expected to cover more patients.
+
+**Admissions are short, return within 30 days is uncommon, and death in hospital is rare but rises with age (H4).** A study of Swedish registers found that `r N$ekstrom_re$text` of patients admitted for asthma were readmitted within twelve months [@ekstrom2021], so the share returning within 30 days is expected to be much lower. Death in hospital is expected to be higher among older patients and higher when asthma is recorded only as a secondary diagnosis, because the death then follows the main condition.
+
+**Patients have other respiratory and cardiometabolic diseases, and atopic diseases are rarely coded (H5).** Adults with asthma are exposed to the same cardiometabolic risk as other adults, and respiratory infections are expected to be frequent in patients with airway disease. Coding algorithms for administrative data identify conditions such as hypertension, diabetes and chronic pulmonary disease from the diagnosis fields of claims [@quan2005]. Hospital claims capture only coded diagnoses, so the shares are lower bounds.
+
+**Spending is concentrated in admissions and in a small share of the patients (H6).** An admission costs more than an outpatient visit, so admissions are expected to carry most of the amount paid although admissions are a minority of claims. A small share of patients is also expected to account for a large share of the amount paid.
+
+**The rate of patients served differs by membership segment, island and province in a pattern that does not follow need (H7).** Access to care differs across groups with the same need [@hart1971; @levesque2013]. The rate of patients served is expected to be lower in the subsidised segments and eastern provinces. Part of the crude difference between segments is expected to follow members' age.
+
+**Patients served in one year are far fewer than people with asthma diagnosed in the community, and the gap varies by province (H8).** Adults and children with asthma who are not diagnosed, treated in primary care without a claim or treated outside JKN are absent from claims. The national surveys report asthma diagnosed by a health worker [@riskesdas2018; @ski2023]. The gap between the survey and one year's claims is therefore expected to be large and to vary across provinces.
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, expected patterns in claims, where each would appear in the data available now and the data not yet available that would show it"
+# Table of the eight hypotheses. Reads nothing; writes nothing.
+tab(data.frame(
+  Hypothesis = c("H1. The number served rises with membership, with a fall in 2020 and 2021", "H2. Patients are mostly children and young adults; boys predominate in childhood and women in adult life",
+                 "H3. Care is mostly given outside admission, and lung-function tests are rarely recorded", "H4. Admissions are short, return within 30 days is uncommon, and death in hospital rises with age",
+                 "H5. Patients carry other respiratory and cardiometabolic diseases, and atopic diseases are rarely coded", "H6. Spending is concentrated in admissions and in a small share of patients",
+                 "H7. The rate served differs by segment, island and province in a pattern that does not follow need",
+                 "H8. The patients served in one year are far fewer than the asthma diagnosed in the community, and the gap varies by province"),
+  `Expected pattern in claims` = c(
+    "A rate per 100,000 members that rises to 2019 and dips in 2020 and 2021",
+    "Large shares at 0 to 44 years; a majority of boys at 0 to 14 years and of women at 15 to 44 years",
+    "Hospital outpatient claims far outnumber admissions; few patients with a lung-function test claim; more patients with a respiratory-therapy claim",
+    "Short stays; a 30-day return share far below the twelve-month share of other countries; higher death share at older ages and when asthma is a secondary diagnosis only",
+    "Respiratory infection, hypertension and diabetes recorded for a large share of patients; allergic rhinitis and atopic dermatitis recorded for few",
+    "Admissions carry most of the amount paid; a small share of patients carries a large share of the amount",
+    "Lower rates in the subsidised segments and in the eastern provinces; part of the segment difference follows age",
+    "A national rate of one year far below the survey prevalence; gaps that differ across provinces"),
+  `Where it appears in the data available now` = c("@sec-rq1", "@sec-rq1", "@sec-rq2 and @sec-rq3", "@sec-rq4", "@sec-rq5", "@sec-rq6", "@sec-rq7", "@sec-rq8"),
+  `Data not yet available that would show it` = c(
+    "Population counts of diagnosed asthma by year, to separate the growth of the disease from the growth of access",
+    "Age at first diagnosis, and the date of first symptoms",
+    "Drugs dispensed (inhaled corticosteroids and relievers); the result of each lung-function test; the contacts in first-level facilities that carry no diagnosis",
+    "Cause and date of death after discharge; the main diagnosis of each admission in a record that separates the main and the secondary diagnosis for every year",
+    "Diagnoses from medical records",
+    "Cost of drugs outside the hospital package",
+    "Household wealth and distance to the nearest facility with respiratory care",
+    "Survey and claims linked at the level of the person"),
+  check.names = FALSE))
+```
+
+*Note.* H1 to H8 follow the care pathway in @fig-framework, and the paper's framework draws on the sources cited in the text. *Source:* this study.

@@ -1,0 +1,45 @@
+# Introduction {#sec-intro}
+
+## Asthma and the care of chronic airway disease {#sec-intro-burden}
+
+Asthma is a chronic airway disease that most patients can control with regular inhaled treatment, so asthma tests how well a health system delivers long-term primary care. Chronic respiratory diseases affected `r N$gbd_crd$text` people worldwide in 2017 and caused `r N$gbd_death$text` deaths [@gbd2020]. Guidelines place inhaled corticosteroids at the centre of treatment and advise against treating adults and adolescents with a short-acting reliever alone because reliever-only treatment carries a risk of exacerbation. In large trials, as-needed combination therapy with an inhaled corticosteroid and formoterol reduced severe exacerbations in mild asthma by at least `r N$reddel_red$text` compared with the reliever alone [@reddel2022]. The same guideline lists regular personal assessment, self-management education and review as essential at every level of severity [@reddel2022].
+
+An asthma diagnosis does not always hold on reassessment. A prospective Canadian study evaluated `r N$aaron_n$text` adults with physician-diagnosed asthma and ruled out current asthma in `r N$aaron_pct$text` of the adults. Testing for airflow limitation at the initial diagnosis had been less frequent among adults whose current asthma was ruled out (`r N$aaron_test_out$text` against `r N$aaron_test_in$text`) [@aaron2017]. A count based on diagnosis codes therefore describes patients labelled with asthma without confirming current asthma in every patient.
+
+Poor control is reflected in hospital admissions. A study of patients using inhaled corticosteroids estimated that `r N$williams$text` of asthma exacerbations were attributable to non-adherence to the drugs [@williams2011]. In a Swedish registry cohort, overuse of short-acting relievers went with more exacerbations and more deaths. The hazard ratio of death was `r N$nwaru_hr$text` for eleven or more canisters a year against two or fewer [@nwaru2020]. After an admission for asthma in Sweden, `r N$ekstrom_re$text` of `r N$ekstrom_n$text` patients were readmitted for asthma within twelve months. Patients admitted again had a higher risk of death from asthma (adjusted hazard ratio `r N$ekstrom_hr$text`) [@ekstrom2021]. Admission for asthma is used as an indicator of primary care performance because `r N$rosano_pct$text` of `r N$rosano_n$text` studies found lower rates of admission for such conditions where access to primary care was better [@rosano2013]. Definitions of such avoidable admissions vary by country [@purdy2009].
+
+## The national insurance scheme and the claims recorded {#sec-intro-jkn}
+
+The national insurance scheme, *Jaminan Kesehatan Nasional* (JKN), is Indonesia's route to universal health coverage and pays for primary care and hospital services [@agustina2019]. BPJS Kesehatan administers JKN and releases sampled members' claims for research [@fatimah2025]. The claims record each hospital admission and outpatient visit, including diagnoses, length of stay and amount paid, and each contact with a first-level facility. The membership file records each member's segment, age, sex and residence.
+
+Claims record contacts with services that file a claim. Claims do not record drugs dispensed, inhalers used, lung-function test results or patients' symptoms. Patients who never reach a facility that files a claim and patients who buy treatment outside JKN are absent from claims. Claims therefore describe asthma served by JKN. Claims do not measure asthma in the community.
+
+Two national surveys ask respondents whether a health worker has ever diagnosed asthma: the national health survey of 2018 (Riskesdas) and the Indonesia Health Survey of 2023 (SKI) [@riskesdas2018; @ski2023]. Little is known from JKN claims about how many patients with asthma the scheme serves each year, where patients live and receive care, how many patients are admitted and how patients fare in hospital, or what the care costs. Little is also known from JKN claims about how patients served compare with asthma reported in the surveys.
+
+## Research questions {#sec-rq}
+
+The paper asks eight research questions (@tbl-rq). The first describes patients served and growth in the count. The second describes where patients receive care, and the third describes claims marking lung-function testing and respiratory therapy. The fourth covers admissions, length of stay, return to hospital and death in hospital, and the fifth covers patients' other recorded diseases. The sixth describes spending, the seventh examines equity across membership segments, islands and provinces, and the eighth compares patients served with asthma diagnosed in the community. @sec-framework gives the expected pattern in claims for each question and explains the expectation.
+
+```{r}
+#| label: tbl-rq
+#| tbl-cap: "Research questions and the evidence used for each"
+# Table of the eight research questions with the section of the Results that answers each. Reads nothing; writes nothing.
+rq <- data.frame(
+  RQ = paste0("RQ", 1:8),
+  `Research question` = c(
+    "How many patients with asthma does JKN serve each year, how fast does the number grow, and who and where are the patients?",
+    "Where do the patients receive care: in first-level facilities, in hospital outpatient clinics or in admissions, in which hospitals, and after which referral?",
+    "How many patients have a claim for a lung-function test or for respiratory therapy, and how does the number change?",
+    "How many admissions are there, how long do the patients stay, how many return to hospital within 30 days and how many die in hospital?",
+    "Which other diseases are recorded for the patients, and how many?",
+    "How much does JKN pay for the hospital care of the patients, for which services, and for which patients?",
+    "Are the patients served equally across membership segments, islands and provinces?",
+    "How does the number of patients served compare with the asthma diagnosed in the community?"),
+  `Evidence in Chapter 5` = c("@sec-rq1", "@sec-rq2", "@sec-rq3", "@sec-rq4", "@sec-rq5", "@sec-rq6", "@sec-rq7", "@sec-rq8"),
+  check.names = FALSE)
+tab(rq)
+```
+
+*Note.* Asthma means the codes J45 (asthma) and J46 (status asthmaticus) of the tenth revision of the International Classification of Diseases (ICD-10) [@whoicd10]. *Source:* this study.
+
+The estimates describe patients, claims and inpatient episodes in the regular sample, weighted to the national projection of JKN members unless the text names a count of the sample. The paper does not estimate the incidence or the prevalence of asthma in Indonesia.

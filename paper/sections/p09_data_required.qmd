@@ -1,0 +1,27 @@
+# Data still required {#sec-data-required}
+
+Claims data answer the eight research questions only within the limits of the records. @tbl-data-required lists the additional data needed for questions outside the scope of claims.
+
+```{r}
+#| label: tbl-data-required
+#| tbl-cap: "Data still required"
+# Table of the data still required. Reads nothing; writes nothing.
+tab(data.frame(
+  Data = c("Drugs dispensed to each patient, linked to the member number", "Result of each lung-function test", "Main and secondary diagnosis of every admission in every year",
+           "Date and cause of death from a death register", "Reason for each admission and each visit", "Household wealth and distance to the nearest facility with respiratory care",
+           "Population counts of diagnosed asthma by age and province", "Hospital claims of 2015 and 2016 with the package name, and the claims with an empty main diagnosis field"),
+  `What the data would show` = c(
+    "Whether outpatient care delivers inhaled controller treatment, so that the count of visits can be replaced by the days covered by a drug",
+    "Whether the diagnosis rests on an objective test, and the share of patients with a confirmed diagnosis",
+    "Which admissions are for asthma and which follow another condition",
+    "The case fatality after discharge and the survival of the patients",
+    "Whether an admission is planned or follows a loss of control",
+    "A measure of inequality based on wealth instead of the segment, and the effect of distance",
+    "Prevalence on one definition, and rates standardised for age by province",
+    "A series of tests and therapy that covers the full period"),
+  Status = c("Not in the claims sample", "Not in the claims sample", "Not in the claims sample for every year", "Not in the claims sample; the membership file gives the year of death only",
+             "Not in the claims sample", "Not in the claims sample", "Survey data held at the institute; not yet linked to the claims by province in a standardised form", "Needs a new extraction of the regular sample"),
+  check.names = FALSE))
+```
+
+*Note.* *Source:* this study.

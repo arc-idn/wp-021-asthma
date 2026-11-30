@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1. JKN served `r N$y2024$text` patients with asthma in 2024, `r N$fold_24_15$text` times the number of 2015, with a fall in 2020 and 2021.** The rate was `r N$rate2024$text` per 100,000 members in 2024, close to the peak of `r N$rate_peak$text` in `r N$rate_peak_year$text`. Children under 15 years make up `r N$paed_pct$text` of patients, women make up `r N$female_pct$text`, and Java accounts for `r N$isl_java$text` of patients (@sec-rq1).
+
+**RQ2. Of the patients, `r N$cov_fktp_only$text` appear only in first-level facilities, and outpatient claims are `r N$pct_claims_out$text` of the hospital claims.** Private hospitals hold `r N$own_private$text` of the hospital claims, a referral from a first-level facility appears on `r N$ref2024$text` of the hospital claims of 2024, and care is given mostly in the district of the referring facility (@sec-rq2).
+
+**RQ3. A lung-function test claim is recorded for `r N$pct_spiro$text` of the patients and a respiratory-therapy claim for `r N$pct_neb$text`.** The packages are readable only from 2017, and claims do not show drugs dispensed (@sec-rq3).
+
+**RQ4. Weighted admissions rose `r N$adm_fold$text`-fold to `r N$adm_w2024$text` in 2024. The median stay is `r N$los_med$text` days, `r N$re30$text` of the admissions are followed by another within 30 days, and `r N$cfr$text` of inpatient claims end in death.** The case fatality is `r N$cfr_65$text` at 65 years or more and is higher when asthma is recorded only as a secondary diagnosis (@sec-rq4).
+
+**RQ5. Upper respiratory infection, hypertension and pneumonia are the most frequently recorded other diseases, and atopic diseases are recorded for few patients.** Among the patients with a hospital claim, `r N$cc0$text` have none of five common conditions recorded and `r N$cc3$text` have three or more (@sec-rq5).
+
+**RQ6. JKN paid IDR `r N$cost_total_tn$text` trillion for hospital claims with an asthma code from 2015 to 2024, `r N$cost_inp_share$text` of the amount for inpatient claims.** The highest 10% of patients by amount account for `r N$par10$text` of the total (@sec-rq6).
+
+**RQ7. The rates of patients served are lowest in the locally subsidised segment (`r N$seg_apbd$text` per 1,000 members) and in Maluku and Papua (`r N$sri_mp$text` per 100,000 members).** The rate is `r N$seg_ppu$text` per 1,000 members among wage earners and `r N$sri_bali$text` per 100,000 members in Bali and Nusa Tenggara (@sec-rq7).
+
+**RQ8. The patients served in 2024 are `r N$served_vs_rk$text` of the people with diagnosed asthma in the survey of 2023.** The community estimate is `r N$rk23_n$text` people, and the claims cannot be linked to the survey, so the difference is not a count of untreated people (@sec-rq8).

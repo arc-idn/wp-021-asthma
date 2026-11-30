@@ -1,0 +1,89 @@
+# Data {#sec-data}
+
+## Source and population {#sec-data-source}
+
+The analysis uses the regular sample of the BPJS Kesehatan Sample Data, covering about one per cent of households with JKN members [@fatimah2025]. The sample contains `r N$n_members$text` members, hospital claims (FKRTL) and contacts with first-level facilities (FKTP) from 2015 to 2024. Each member in the sample has a PSTV15 weight for scaling to the national projection of JKN members. Figures are weighted using PSTV15 unless the text identifies a sample count.
+
+The reference population for rates by segment, island and province uses the latest record for every member who appears in the membership file in any year, weighted to `r mil(N$wt_members$value, 1)` members. The reference population exceeds 2024 national membership (`r N$mem24$text` million) because the reference includes every member who appears in any year. Rates by segment, island and province in @sec-rq7 use the reference population as the denominator.
+
+## Case definition and units of analysis {#sec-data-def}
+
+A patient is a member with at least one claim from 2015 to 2024 carrying code J45 (asthma) or J46 (status asthmaticus) in a diagnosis field of a hospital claim or in the diagnosis field of a contact with a first-level facility. Each patient counts once, regardless of the number of claims [@whoicd10]. A claim is one hospital outpatient claim, one inpatient claim or one contact with a first-level facility carrying the code. An inpatient episode is one inpatient claim. The analysis uses all three units in turn and identifies the unit in each exhibit caption.
+
+@tbl-definitions lists the measures. Patients with code J46 on any claim belong to the status asthmaticus (J46) group, and all other patients belong to the asthma (J45) group. A new patient in a given year is a patient whose first claim in the series falls in the same year. The count of new patients excludes the first year of the series because every patient in 2015 would count as new.
+
+```{r}
+#| label: tbl-definitions
+#| tbl-cap: "Measures of the paper: definition and unit"
+# Table of the measures. Reads nothing; writes nothing.
+tab(data.frame(
+  Measure = c("Patient served in a year", "New patient of a year", "Rate per 100,000 members", "Exacerbation admission", "Length of stay", "Return within 30 days",
+              "Death in hospital", "Lung-function test claim", "Respiratory-therapy claim", "Recorded comorbidity", "Verified amount of a claim", "Representation index"),
+  Definition = c("A member with at least one claim in the year that carries J45 or J46", "A patient whose first claim in the series falls in the year, from 2016",
+                 "Weighted patients served in the year divided by the JKN members of the year published by the national social security council",
+                 "An inpatient claim that carries J45 or J46; every inpatient claim with the code is counted",
+                 "Days from the date of admission to the date of discharge, 0 to 365 days",
+                 "A later inpatient claim of the same patient that starts within 30 days of the discharge of the earlier claim",
+                 "Discharge status of the inpatient claim is death", "A hospital claim whose INA-CBG package is a lung-function test procedure",
+                 "A hospital claim whose INA-CBG package is a respiratory-therapy procedure, including nebulisation",
+                 "A diagnosis code of the disease in the main diagnosis field or in the secondary diagnosis field of any hospital claim of the patient",
+                 "The amount of the claim verified by BPJS Kesehatan (FKL48), above zero, weighted by PSTV15",
+                 "Share of a group among the patients divided by the share of the same group among the members"),
+  Unit = c("Patients", "Patients", "Patients per 100,000 members", "Inpatient episodes", "Inpatient episodes", "Inpatient episodes", "Inpatient episodes", "Claims", "Claims", "Patients",
+           "Claims; patients for concentration", "Index"),
+  check.names = FALSE))
+```
+
+*Note.* INA-CBG is the Indonesian case-based group used in hospital payments. The lung-function and respiratory-therapy packages are administrative proxies and do not give the result of a test or the drug given. *Source:* this study.
+
+## What the data checks found {#sec-data-checks}
+
+**Of the `r N$n_cohort$text` patients in the sample, `r N$n_fkrtl_pts$text` have a hospital claim, `r N$n_fktp_pts$text` have a contact in a first-level facility, and `r N$n_cov_both$text` patients have both (@tbl-cohort-flow).** Of the `r N$n_members$text` members, `r N$n_hosp_members$text` (`r N$share_hosp_members$text`) have at least one hospital claim. The `r N$n_cohort$text` patients represent a weighted total of `r N$wt_cohort$text` patients in the national projection. Of the patients, `r N$n_j46_pts$text` (`r N$pct_j46_pts$text` weighted) had status asthmaticus recorded on at least one claim, and the other `r N$n_j45_pts$text` had only code J45 (@tbl-strata).
+
+```{r}
+#| label: tbl-cohort-flow
+#| tbl-cap: "**Construction of the cohort.** Members and patients of the sample at each stage; sample counts. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Foundation: Case Definition and Cohort: table "Table 1. Asthma cohort construction flow (STROBE)".
+# Reads the cleaned objects. Numbers shown are written to outputs/tables/01_cohort_flow.csv.
+cft <- data.frame(
+  Stage = c(
+    "Member cohort (reguler)", "Members with >=1 FKRTL claim",
+    "Patients with an asthma diagnosis (J45/J46, FKRTL)",
+    "  of whom ever status asthmaticus (J46)",
+    "Patients with an exacerbation admission (ACSC)",
+    "Patients detected in FKTP (J45/J46)",
+    "Final analytic cohort (FKTP + FKRTL)"
+  ),
+  N_sampel = c(
+    cf$member_cohort, cf$any_fkrtl_claim, cf$ast_dx_pts, cf$j46_pts,
+    cf$exac_pts, cf$fktp_ast_pts, cf$analytic_cohort
+  )
+)
+cft$N_sampel <- fmt(cft$N_sampel)
+addXL("01_cohort_flow", cft)
+cft$Stage <- c("Members in the sample", "Members with at least one hospital claim", "Patients with an asthma code on a hospital claim", "  of whom with the code J46 on at least one claim", "Patients with an inpatient claim", "Patients with a contact in a first-level facility", "All patients (first-level facilities and hospitals)")
+gt(cft) |>
+  gfmt() |>
+    gt::cols_label(N_sampel = "N (sample)")
+```
+
+```{r}
+#| label: tbl-strata
+#| tbl-cap: "**Patients by diagnostic group.** Unique patients, weighted and in the sample, and the weighted share. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ICD-10 J45 and J46; weighted by PSTV15 (national projection of JKN members)."
+# Foundation: Case Definition and Cohort: table "Table 2. Diagnostic-group distribution (unique patients)".
+# Reads A$strata_patient (built by R/02_tables.R). Numbers shown are written to outputs/tables/02_diagnostic_strata.csv.
+st <- A$strata_patient |> mutate(
+  weighted = fmt(weighted), raw = fmt(raw),
+  pct_w = sprintf("%.1f%%", pct_w)
+)
+addXL("02_diagnostic_strata", A$strata_patient)
+gt(st) |>
+  gfmt() |>
+    gt::cols_label(grp = "Diagnostic group", weighted = "Weighted (national)", raw = "Sample", pct_w = "Percent")
+```
+
+**The main diagnosis field of hospital claims is empty in 2015 and 2016, and the package names are codes only in the same years.** The main diagnosis field is empty in `r N$empty_main_2015$text` of hospital claims with an asthma code in 2015 and 2016, `r N$empty_main_2017$text` in 2017 and `r N$empty_main_2018$text` in 2018, and is filled in every claim from 2019 (@tbl-fields-year in Appendix A.4). The analysis searches every diagnosis field, so an empty main diagnosis field does not exclude patients, and reading the fields in a different order changes the code selected for `r N$order_differ$text` of the `r N$order_claims$text` claims. The INA-CBG package of every claim of 2015 and 2016 holds a number and no name, so claims for lung-function tests and respiratory therapy can be counted only from 2017.
+
+**The referral field of the hospital claims is filled from 2018, and a small group of patients has no recorded sex, age or province.** The share of hospital claims with a referral from a first-level facility is `r N$ref2016$text` in 2016 and `r N$ref2017$text` in 2017, so the trend of referral before 2018 measures the recording of the field. The claims lack sex, age or province for `r N$n_unknown_demog$text` patients (`r N$pct_unknown_demog$text` of the sample). Patients with missing demographics count towards the totals and are excluded from exhibits by age, sex and province.
+
+**Deaths are recorded in two places.** Inpatient claims record death in hospital in the discharge status field, and the membership file records a year of death for `r N$n_dyear$text` patients (`r N$pct_dyear$text`). Deaths after discharge are therefore partly visible, and the date and cause of death are absent.
